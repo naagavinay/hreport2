@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>అమ్మ ఆరోగ్య నివేదిక - ANA టెస్ట్ ఫలితాలు</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+            color: #fff;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .label, .card-title, .section-title, h2, h3, h4, .b-label, .benchmark, .stat-label, .card-status {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #fff, #a8e6cf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header .subtitle {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.1em;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Patient Card */
+        .patient-card {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .patient-item {
+            background: rgba(255,255,255,0.08);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .patient-item .label {
+            font-size: 0.75em;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        
+        .patient-item .value {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #fff;
+        }
+        
+        /* Main KPI Section */
+        .kpi-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 4px solid #a8e6cf;
+            color: #a8e6cf;
+        }
+        
+        /* Hero KPI Card - The Positive Result */
+        .hero-kpi {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            border-radius: 25px;
+            padding: 35px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(231, 76, 60, 0.3);
+        }
+        
+        .hero-kpi::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+        
+        .hero-kpi .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85em;
+            margin-bottom: 15px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .hero-kpi .kpi-name {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .hero-kpi .kpi-value {
+            font-size: 4em;
+            font-weight: 700;
+            line-height: 1;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .hero-kpi .kpi-unit {
+            font-size: 1.2em;
+            opacity: 0.8;
+            margin-top: 10px;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .hero-kpi .benchmark-row {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .hero-kpi .benchmark-item {
+            background: rgba(255,255,255,0.15);
+            padding: 15px 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .hero-kpi .benchmark-item .b-label {
+            font-size: 0.75em;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .hero-kpi .benchmark-item .b-value {
+            font-size: 1.5em;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Visual Gauge */
+        .gauge-container {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .gauge-title {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.1em;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .gauge-bar {
+            height: 50px;
+            background: linear-gradient(90deg, 
+                #27ae60 0%, #27ae60 20%, 
+                #f39c12 20%, #f39c12 40%, 
+                #e74c3c 40%, #e74c3c 100%);
+            border-radius: 25px;
+            position: relative;
+            margin: 30px 0;
+        }
+        
+        .gauge-marker {
+            position: absolute;
+            top: -15px;
+            left: 60%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .gauge-marker .marker-label {
+            background: #fff;
+            color: #1a1a2e;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1em;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gauge-marker .marker-arrow {
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-top: 15px solid #fff;
+        }
+        
+        .gauge-marker .marker-line {
+            width: 4px;
+            height: 50px;
+            background: #fff;
+            border-radius: 2px;
+        }
+        
+        .gauge-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding: 0 5px;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gauge-labels span {
+            font-size: 0.9em;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .gauge-zones {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .zone {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+        
+        .zone .dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+        }
+        
+        .zone .dot.green { background: #27ae60; }
+        .zone .dot.yellow { background: #f39c12; }
+        .zone .dot.red { background: #e74c3c; }
+        
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .kpi-card {
+            background: rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .kpi-card.positive {
+            border-color: rgba(39, 174, 96, 0.5);
+            background: linear-gradient(135deg, rgba(39, 174, 96, 0.15) 0%, rgba(39, 174, 96, 0.05) 100%);
+        }
+        
+        .kpi-card .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .kpi-card .card-title {
+            font-size: 0.95em;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .kpi-card .card-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .kpi-card .card-status.negative {
+            background: rgba(39, 174, 96, 0.2);
+            color: #a8e6cf;
+        }
+        
+        .kpi-card .card-value {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .kpi-card.positive .card-value {
+            color: #a8e6cf;
+        }
+        
+        .kpi-card .card-benchmark {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85em;
+        }
+        
+        .kpi-card .card-benchmark .benchmark {
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .kpi-card .card-benchmark .result {
+            color: #a8e6cf;
+            font-weight: 600;
+        }
+        
+        /* Summary Stats */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .stat-card .stat-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        
+        .stat-card .stat-value {
+            font-size: 3em;
+            font-weight: 700;
+            line-height: 1;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .stat-card .stat-label {
+            font-size: 0.9em;
+            color: rgba(255,255,255,0.7);
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-card.green .stat-value { color: #27ae60; }
+        .stat-card.red .stat-value { color: #e74c3c; }
+        .stat-card.blue .stat-value { color: #3498db; }
+        
+        /* Symptoms Watch */
+        .symptoms-section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .symptoms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .symptom-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            border-left: 4px solid #f39c12;
+        }
+        
+        .symptom-item .icon {
+            font-size: 1.8em;
+            flex-shrink: 0;
+        }
+        
+        .symptom-item .text h4 {
+            font-size: 1em;
+            margin-bottom: 5px;
+            color: #f39c12;
+        }
+        
+        .symptom-item .text p {
+            font-size: 0.9em;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.5;
+        }
+        
+        /* Good News Section */
+        .good-news-section {
+            background: linear-gradient(135deg, rgba(39, 174, 96, 0.15) 0%, rgba(39, 174, 96, 0.05) 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(39, 174, 96, 0.3);
+        }
+        
+        .good-news-section .section-title {
+            border-left-color: #27ae60;
+            color: #a8e6cf;
+        }
+        
+        .good-news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .good-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+        }
+        
+        .good-item .check {
+            width: 35px;
+            height: 35px;
+            background: #27ae60;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            flex-shrink: 0;
+        }
+        
+        .good-item .text {
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+        
+        .good-item .text strong {
+            color: #a8e6cf;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Action Steps */
+        .action-section {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.15) 0%, rgba(52, 152, 219, 0.05) 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+        }
+        
+        .action-section .section-title {
+            border-left-color: #3498db;
+            color: #85c1e9;
+        }
+        
+        .action-steps {
+            margin-top: 20px;
+        }
+        
+        .action-step {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            margin-bottom: 15px;
+            align-items: flex-start;
+        }
+        
+        .action-step .step-num {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            font-weight: 700;
+            flex-shrink: 0;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .action-step .step-content h4 {
+            font-size: 1.1em;
+            margin-bottom: 8px;
+            color: #85c1e9;
+        }
+        
+        .action-step .step-content p {
+            font-size: 0.9em;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+        }
+        
+        /* Explanation Cards */
+        .explanation-card {
+            background: rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .explanation-card h4 {
+            color: #f39c12;
+            margin-bottom: 12px;
+            font-size: 1.05em;
+        }
+        
+        .explanation-card p {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+            font-size: 0.95em;
+        }
+        
+        .explanation-card p strong {
+            color: #f39c12;
+        }
+        
+        .explanation-card p .highlight-green {
+            color: #27ae60;
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9em;
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .footer p {
+            margin-bottom: 10px;
+        }
+        
+        .footer .highlight {
+            color: #f39c12;
+            font-weight: 600;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-kpi .kpi-value {
+                font-size: 3em;
+            }
+            
+            .header h1 {
+                font-size: 1.6em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- Header -->
+        <div class="header">
+            <h1>🏥 అమ్మ ఆరోగ్య నివేదిక</h1>
+            <p class="subtitle">ANA Profile (25 Antigen) - Family Summary Report</p>
+        </div>
+        
+        <!-- Patient Info -->
+        <div class="patient-card">
+            <div class="patient-item">
+                <div class="label">Patient Name</div>
+                <div class="value">శ్రీమతి సుభ లక్ష్మి పి</div>
+            </div>
+            <div class="patient-item">
+                <div class="label">Age</div>
+                <div class="value">79 సంవత్సరాలు</div>
+            </div>
+            <div class="patient-item">
+                <div class="label">Test Date</div>
+                <div class="value">26 జనవరి 2026</div>
+            </div>
+            <div class="patient-item">
+                <div class="label">Report Date</div>
+                <div class="value">27 జనవరి 2026</div>
+            </div>
+        </div>
+        
+        <!-- Summary Stats -->
+        <div class="stats-row">
+            <div class="stat-card blue">
+                <div class="stat-icon">🔬</div>
+                <div class="stat-value">25</div>
+                <div class="stat-label">Total Tests</div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-icon">✅</div>
+                <div class="stat-value">24</div>
+                <div class="stat-label">Negative (Normal)</div>
+            </div>
+            <div class="stat-card red">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-value">1</div>
+                <div class="stat-label">Positive (Needs Attention)</div>
+            </div>
+        </div>
+        
+        <!-- Hero KPI - The Positive Result -->
+        <div class="kpi-section">
+            <h2 class="section-title">⚠️ Key Finding - Needs Attention</h2>
+            
+            <div class="hero-kpi">
+                <div class="badge">🔴 POSITIVE RESULT</div>
+                <div class="kpi-name">Scl-70 Antibody</div>
+                <div class="kpi-value">18</div>
+                <div class="kpi-unit">U/ml (Units per Milliliter)</div>
+                
+                <div class="benchmark-row">
+                    <div class="benchmark-item">
+                        <div class="b-label">Normal Range</div>
+                        <div class="b-value">&lt; 6</div>
+                    </div>
+                    <div class="benchmark-item">
+                        <div class="b-label">Equivocal</div>
+                        <div class="b-value">6 - 12</div>
+                    </div>
+                    <div class="benchmark-item">
+                        <div class="b-label">Positive Threshold</div>
+                        <div class="b-value">&gt; 12</div>
+                    </div>
+                    <div class="benchmark-item">
+                        <div class="b-label">Amma's Value</div>
+                        <div class="b-value">18 ⬆️</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Visual Gauge -->
+        <div class="gauge-container">
+            <div class="gauge-title">📊 Visual Scale - Where Does Amma's Value Fall?</div>
+            
+            <div class="gauge-bar">
+                <div class="gauge-marker">
+                    <div class="marker-label">Amma: 18</div>
+                    <div class="marker-arrow"></div>
+                    <div class="marker-line"></div>
+                </div>
+            </div>
+            
+            <div class="gauge-labels">
+                <span>0</span>
+                <span>6</span>
+                <span>12</span>
+                <span>18</span>
+                <span>24</span>
+                <span>30+</span>
+            </div>
+            
+            <div class="gauge-zones">
+                <div class="zone">
+                    <div class="dot green"></div>
+                    <span>Negative (&lt;6) - సాధారణం</span>
+                </div>
+                <div class="zone">
+                    <div class="dot yellow"></div>
+                    <span>Equivocal (6-12) - సందేహాస్పదం</span>
+                </div>
+                <div class="zone">
+                    <div class="dot red"></div>
+                    <span>Positive (&gt;12) - శ్రద్ధ అవసరం</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- What it means -->
+        <div class="kpi-section">
+            <h2 class="section-title">🔬 What Does Scl-70 Positive Mean?</h2>
+            
+            <div class="kpi-grid">
+                <div class="explanation-card">
+                    <h4>Simple Explanation</h4>
+                    <p>Scl-70 అనేది మన రోగనిరోధక వ్యవస్థ ఉత్పత్తి చేసే యాంటీబాడీ. ఇది పాజిటివ్ అయినప్పుడు, <strong>Systemic Sclerosis (Scleroderma)</strong> అనే పరిస్థితితో సంబంధం కలిగి ఉంటుంది - ఇది చర్మం మందం అవడం మరియు అంతర్గత అవయవాలను ప్రభావితం చేసే ఆటో ఇమ్యూన్ పరిస్థితి.</p>
+                </div>
+                <div class="explanation-card">
+                    <h4>Important to Know</h4>
+                    <p>పాజిటివ్ Scl-70 <span class="highlight-green">ఆటోమేటిక్‌గా వ్యాధిని నిర్ధారించదు</span>. దీని అర్థం తదుపరి clinical evaluation అవసరం. డాక్టర్ లక్షణాలను పరిశీలిస్తారు, physical exam చేస్తారు, మరియు diagnosis చేయడానికి ముందు additional tests ఆదేశించవచ్చు.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Good News Section -->
+        <div class="good-news-section">
+            <h2 class="section-title">✅ Good News - Negative Results</h2>
+            
+            <div class="good-news-grid">
+                <div class="good-item">
+                    <div class="check">✓</div>
+                    <div class="text"><strong>dsDNA, Sm, Nucleosome</strong> - Lupus (SLE) సంకేతాలు లేవు</div>
+                </div>
+                <div class="good-item">
+                    <div class="check">✓</div>
+                    <div class="text"><strong>SSA/SSB</strong> - Sjögren's Syndrome సంకేతాలు లేవు</div>
+                </div>
+                <div class="good-item">
+                    <div class="check">✓</div>
+                    <div class="text"><strong>Jo-1, Mi-2</strong> - Myositis (కండరాల వాపు) లేదు</div>
+                </div>
+                <div class="good-item">
+                    <div class="check">✓</div>
+                    <div class="text"><strong>CENP-A/B</strong> - CREST Syndrome Negative</div>
+                </div>
+                <div class="good-item">
+                    <div class="check">✓</div>
+                    <div class="text"><strong>M2, gp210, sp100</strong> - Liver Disease సంకేతాలు లేవు</div>
+                </div>
+                <div class="good-item">
+                    <div class="check">✓</div>
+                    <div class="text"><strong>24 out of 25</strong> markers సాధారణంగా ఉన్నాయి!</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- KPI Cards for Negative Results -->
+        <div class="kpi-section">
+            <h2 class="section-title">📊 Key Negative Results (Good News!)</h2>
+            
+            <div class="kpi-grid">
+                <div class="kpi-card positive">
+                    <div class="card-header">
+                        <span class="card-title">dsDNA (Lupus Marker)</span>
+                        <span class="card-status negative">✓ Negative</span>
+                    </div>
+                    <div class="card-value">2</div>
+                    <div class="card-benchmark">
+                        <span class="benchmark">Threshold: &lt;6</span>
+                        <span class="result">Normal ✓</span>
+                    </div>
+                </div>
+                
+                <div class="kpi-card positive">
+                    <div class="card-header">
+                        <span class="card-title">SSA/Ro60kD (Sjögren's)</span>
+                        <span class="card-status negative">✓ Negative</span>
+                    </div>
+                    <div class="card-value">1</div>
+                    <div class="card-benchmark">
+                        <span class="benchmark">Threshold: &lt;6</span>
+                        <span class="result">Normal ✓</span>
+                    </div>
+                </div>
+                
+                <div class="kpi-card positive">
+                    <div class="card-header">
+                        <span class="card-title">Jo-1 (Myositis)</span>
+                        <span class="card-status negative">✓ Negative</span>
+                    </div>
+                    <div class="card-value">1</div>
+                    <div class="card-benchmark">
+                        <span class="benchmark">Threshold: &lt;6</span>
+                        <span class="result">Normal ✓</span>
+                    </div>
+                </div>
+                
+                <div class="kpi-card positive">
+                    <div class="card-header">
+                        <span class="card-title">CENP-A/B (CREST)</span>
+                        <span class="card-status negative">✓ Negative</span>
+                    </div>
+                    <div class="card-value">1</div>
+                    <div class="card-benchmark">
+                        <span class="benchmark">Threshold: &lt;6</span>
+                        <span class="result">Normal ✓</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Symptoms to Watch -->
+        <div class="symptoms-section">
+            <h2 class="section-title">👀 Symptoms to Watch</h2>
+            
+            <div class="symptoms-grid">
+                <div class="symptom-item">
+                    <div class="icon">🖐️</div>
+                    <div class="text">
+                        <h4>Raynaud's Phenomenon</h4>
+                        <p>చల్లని వాతావరణంలో వేళ్లు తెల్లగా లేదా నీలం రంగులోకి మారడం</p>
+                    </div>
+                </div>
+                <div class="symptom-item">
+                    <div class="icon">✋</div>
+                    <div class="text">
+                        <h4>Skin Changes</h4>
+                        <p>చర్మం మందం అవడం లేదా బిగుతుగా మారడం, ముఖ్యంగా చేతులపై</p>
+                    </div>
+                </div>
+                <div class="symptom-item">
+                    <div class="icon">🦴</div>
+                    <div class="text">
+                        <h4>Joint Problems</h4>
+                        <p>కీళ్లలో కఠినత్వం లేదా వాపు</p>
+                    </div>
+                </div>
+                <div class="symptom-item">
+                    <div class="icon">🍽️</div>
+                    <div class="text">
+                        <h4>Digestive Issues</h4>
+                        <p>మింగడంలో ఇబ్బంది, acid reflux, ఉబ్బరం</p>
+                    </div>
+                </div>
+                <div class="symptom-item">
+                    <div class="icon">💨</div>
+                    <div class="text">
+                        <h4>Breathing Difficulties</h4>
+                        <p>ఊపిరి తీసుకోవడంలో ఇబ్బంది లేదా పొడి దగ్గు</p>
+                    </div>
+                </div>
+                <div class="symptom-item">
+                    <div class="icon">😓</div>
+                    <div class="text">
+                        <h4>Fatigue</h4>
+                        <p>అసాధారణ అలసట లేదా బలహీనత</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Action Steps -->
+        <div class="action-section">
+            <h2 class="section-title">📋 Next Steps - What To Do</h2>
+            
+            <div class="action-steps">
+                <div class="action-step">
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                        <h4>Consult a Rheumatologist</h4>
+                        <p>Autoimmune conditions లో నిపుణులైన Rheumatologist అమ్మను సరిగ్గా evaluate చేయగలరు మరియు ఈ result ఆమెకు ఏమి అర్థమవుతుందో నిర్ధారించగలరు.</p>
+                    </div>
+                </div>
+                <div class="action-step">
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                        <h4>Clinical Examination</h4>
+                        <p>డాక్టర్ skin changes, joint issues మరియు lung sounds వంటి physical symptoms తనిఖీ చేస్తారు.</p>
+                    </div>
+                </div>
+                <div class="action-step">
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                        <h4>Additional Tests May Be Needed</h4>
+                        <p>Pulmonary Function Test (PFT), Chest X-ray లేదా CT Scan, Echocardiogram వంటివి అవసరమవ్వవచ్చు.</p>
+                    </div>
+                </div>
+                <div class="action-step">
+                    <div class="step-num">4</div>
+                    <div class="step-content">
+                        <h4>Monitor Symptoms</h4>
+                        <p>పైన పేర్కొన్న symptoms list నుండి ఏవైనా లక్షణాలను గమనించి డాక్టర్‌తో share చేయండి.</p>
+                    </div>
+                </div>
+                <div class="action-step">
+                    <div class="step-num">5</div>
+                    <div class="step-content">
+                        <h4>Don't Panic</h4>
+                        <p>Positive antibody అంటే disease diagnosis కాదు. చాలా మంది full disease లేకుండా positive antibodies కలిగి ఉంటారు.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p><span class="highlight">⚠️ Important:</span> ఈ summary అవగాహన కోసం మాత్రమే. Medical advice మరియు treatment decisions కోసం ఎల్లప్పుడూ qualified healthcare professionals ను consult చేయండి.</p>
+            <p style="margin-top: 15px;">Lab: Anderson Diagnostic Services Pvt. Ltd., Chennai</p>
+        </div>
+        
+    </div>
+</body>
+</html>
